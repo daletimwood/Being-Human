@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan and Act to Sense and Respond | Commercial Operating System Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ink:        #16150f;
+  --ground:     #ffffff;
+  --mid:        #f4f5f6;
+  --rule:       #dcdde0;
+  --muted:      #5c5e63;
+  --accent:     #c47d2a;
+  --accent-lt:  #fdf6ec;
+  --footer-bg:  #16150f;
+  --footer-ink: #f2efe8;
+  --footer-mut: #a39f94;
+
+  --f-display: 'Barlow Condensed', sans-serif;
+  --f-title:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+  --max-w: 1080px;
+  --nav-h: 56px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ink:        #f3f4f6;
+    --ground:     #111214;
+    --mid:        #1a1c20;
+    --rule:       #2d3036;
+    --muted:      #a1a5ad;
+    --accent:     #d99440;
+    --accent-lt:  #292218;
+    --footer-bg:  #0b0c0d;
+    --footer-ink: #f3f4f6;
+    --footer-mut: #9ca0a8;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink:        #f3f4f6;
+  --ground:     #111214;
+  --mid:        #1a1c20;
+  --rule:       #2d3036;
+  --muted:      #a1a5ad;
+  --accent:     #d99440;
+  --accent-lt:  #292218;
+  --footer-bg:  #0b0c0d;
+  --footer-ink: #f3f4f6;
+  --footer-mut: #9ca0a8;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Fixed Navigation */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-h);
+  background: var(--ground);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-logo {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn-outline {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.45rem 0.9rem;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--ground);
+}
+
+.btn-muted {
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.45rem 0.75rem;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-muted:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.75rem 1.4rem;
+  transition: background 0.15s ease;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+}
+
+/* Typography & Labels */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--rule);
+}
+
+.label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.label-amber {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent);
+}
+
+h1, h2 {
+  font-family: var(--f-title);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+
+h1 em, h2 em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+h3 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  max-width: 66ch;
+}
+
+p + p {
+  margin-top: 0.85rem;
+}
+
+.lead {
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+/* Hero */
+.hero {
+  padding-top: calc(var(--nav-h) + 4.5rem);
+  padding-bottom: 3.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.5rem;
+  max-width: 19ch;
+}
+
+.hero-sub {
+  margin-bottom: 2.25rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+/* Stat Bar */
+.stat-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stat-bar.four-col {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-cell {
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  border-right: 1px solid var(--rule);
+}
+
+.stat-cell:not(:first-child) {
+  padding-left: 1.5rem;
+}
+
+.stat-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.stat-num {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 2.6rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.45rem;
+}
+
+.stat-num span {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-left: 0.15rem;
+}
+
+.stat-caption {
+  font-size: 0.66rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Disclaimer & Cool Grey Bands */
+.band-mid {
+  background: var(--mid);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.disclaimer-inner {
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.disclaimer-inner p {
+  font-size: 0.8rem;
+  max-width: none;
+}
+
+/* Sections */
+.section {
+  padding: 5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.section-band {
+  background: var(--mid);
+}
+
+.section-header {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  margin-bottom: 2.75rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.7rem, 3.1vw, 2.45rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 2.5rem;
+}
+
+.grid-cell {
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  border-right: 1px solid var(--rule);
+}
+
+.grid-cell:not(:first-child) {
+  padding-left: 1.5rem;
+}
+
+.grid-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.grid-cell h3 {
+  margin: 0.45rem 0 0.6rem;
+}
+
+.grid-cell p {
+  font-size: 0.86rem;
+}
+
+/* Comparison Split (Being Human Pivot) */
+.pivot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 2rem;
+}
+
+.pivot-col {
+  padding: 1.75rem 1.75rem 1.75rem 0;
+  border-right: 1px solid var(--rule);
+}
+
+.pivot-col:last-child {
+  border-right: none;
+  padding-left: 1.75rem;
+  padding-right: 1.5rem;
+  background: var(--accent-lt);
+}
+
+.pivot-list {
+  list-style: none;
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.pivot-list li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0.75rem;
+}
+
+.pivot-list li span:first-child {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding-top: 0.15rem;
+}
+
+/* Tabs */
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  padding: 0.9rem 1.35rem;
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--accent-lt);
+  border-bottom-color: var(--accent);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.84rem;
+}
+
+thead th {
+  font-size: 0.63rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  padding: 0.7rem 0.9rem 0.7rem 0;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 0.75rem 0.9rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+tbody td:first-child {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+tbody tr.row-highlight {
+  background: var(--accent-lt);
+}
+
+/* Status Tags */
+.tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.18rem 0.48rem;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tag-amber {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-lt);
+}
+
+.tag-ink {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Dashboard Specific Controls */
+.dash-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+}
+
+.mode-btn {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  border-right: 1px solid var(--rule);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mode-btn:last-child {
+  border-right: none;
+}
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.mode-btn.sr-active[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--ground);
+}
+
+.step-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Signal Timeline Strip */
+.timeline-strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.75rem;
+}
+
+.step-btn.step-kill .step-code {
+  color: var(--accent);
+}
+
+/* Live Commercial Economics Strip */
+.econ-strip {
+  margin-bottom: 2rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.econ-delta {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-left: 0.4rem;
+  vertical-align: middle;
+}
+
+.econ-cell-kill {
+  background: var(--ink);
+  color: var(--ground);
+  padding: 1.5rem !important;
+}
+
+.econ-cell-kill .stat-num,
+.econ-cell-kill .stat-caption {
+  color: var(--ground);
+}
+
+.econ-cell-kill .label-amber {
+  color: var(--accent);
+}
+
+.step-btn {
+  padding: 0.85rem 0.7rem;
+  text-align: left;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.step-btn:last-child {
+  border-right: none;
+}
+
+.step-btn:hover {
+  background: var(--mid);
+}
+
+.step-btn[aria-current="step"] {
+  background: var(--accent-lt);
+  border-bottom-color: var(--accent);
+}
+
+.step-code {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  display: block;
+}
+
+.step-btn[aria-current="step"] .step-code {
+  color: var(--accent);
+}
+
+.step-date {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.step-short {
+  font-size: 0.72rem;
+  color: var(--ink);
+  display: block;
+  margin-top: 0.35rem;
+  line-height: 1.3;
+}
+
+/* Active Signal Verdict Panel */
+.verdict-panel {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 0;
+  margin-bottom: 2rem;
+}
+
+.verdict-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.verdict-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.verdict-title {
+  font-family: var(--f-title);
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  gap: 1.5rem;
+}
+
+.verdict-col p {
+  font-size: 0.84rem;
+  color: var(--ink);
+  margin-top: 0.35rem;
+}
+
+.plan-freeze-banner {
+  background: var(--mid);
+  border-left: 3px solid var(--ink);
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+  display: none;
+}
+
+.plan-freeze-banner.visible {
+  display: block;
+}
+
+/* Interactive Dependency Flow Map */
+.flow-box {
+  background: var(--mid);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.flow-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.flow-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.flow-svg {
+  width: 100%;
+  min-width: 740px;
+  height: auto;
+  display: block;
+}
+
+.flow-node {
+  cursor: pointer;
+}
+
+.flow-node rect {
+  fill: var(--ground);
+  stroke: var(--rule);
+  stroke-width: 1;
+  transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.flow-node:hover rect {
+  stroke: var(--ink);
+}
+
+.flow-node.selected rect {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.flow-node.impacted rect {
+  fill: var(--accent-lt);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.flow-node text.node-kicker {
+  font-family: var(--f-body);
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--muted);
+}
+
+.flow-node.impacted text.node-kicker {
+  fill: var(--accent);
+}
+
+.flow-node text.node-title {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  fill: var(--ink);
+}
+
+.flow-node text.node-sub {
+  font-family: var(--f-body);
+  font-size: 9.5px;
+  fill: var(--muted);
+}
+
+.flow-edge {
+  stroke: var(--rule);
+  stroke-width: 1.2;
+  fill: none;
+}
+
+.flow-edge.impacted {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.node-inspector {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.node-inspector p {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+/* Filters inside Forward Notice tab */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-select {
+  background: var(--ground);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 0.35rem 0.65rem;
+  font-family: var(--f-body);
+  font-size: 0.78rem;
+}
+
+/* Gate Budget Bar */
+.envelope-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.5rem;
+}
+
+/* Dark Industrial Footer */
+.site-footer {
+  background: var(--footer-bg);
+  color: var(--footer-ink);
+  border-top: 3px solid var(--accent);
+  padding: 3rem 0 3.75rem;
+  margin-top: 3.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: baseline;
+}
+
+.site-footer .label {
+  color: var(--footer-ink);
+}
+
+.site-footer p {
+  color: var(--footer-mut);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--footer-mut);
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container, .nav-inner {
+    padding: 0 1rem;
+  }
+  .nav-links {
+    display: none;
+  }
+  .section {
+    padding: 3.5rem 0;
+  }
+  .section-header,
+  .disclaimer-inner,
+  .two-col,
+  .three-col-grid,
+  .pivot-grid,
+  .stat-bar,
+  .stat-bar.four-col,
+  .verdict-grid,
+  .node-inspector,
+  .envelope-bar {
+    grid-template-columns: 1fr;
+  }
+  .stat-cell,
+  .grid-cell,
+  .pivot-col {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 0;
+  }
+  .stat-cell:not(:first-child),
+  .grid-cell:not(:first-child),
+  .pivot-col:last-child {
+    padding-left: 0;
+  }
+  .pivot-col:last-child {
+    padding: 1.25rem 1rem;
+  }
+  .timeline-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .step-btn {
+    border-bottom: 1px solid var(--rule);
+  }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary navigation">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">Plan &amp; Act <span>/</span> Sense &amp; Respond</a>
+    <ul class="nav-links">
+      <li><a href="#problem">01 Problem</a></li>
+      <li><a href="#product">02 Product</a></li>
+      <li><a href="#spine">03 Spine</a></li>
+      <li><a href="#dashboard">04 Dashboard</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" id="themeToggle" class="btn-muted" aria-label="Toggle colour theme">Theme</button>
+      <a href="#dashboard" class="btn-outline">Open Dashboard</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Commercial Operating System / Interactive Demonstration</div>
+      <h1>Train to the <em>clock</em>, not to last October's forecast.</h1>
+      <p class="lead hero-sub">Through 2026, Sequoia's call to action was a pivot from Plan and Act to Sense and Respond. Most businesses still plan for the next financial year without a way to adjust when new signals change the game inside the year. This demo puts those ideas into a working flow, running real 2026 regulatory and market shocks through a fictional business selling an AI-use framework called "Being Human" so you can compare static annual planning against live capital reallocation.</p>
+      <div class="hero-actions">
+        <a href="#dashboard" class="btn-primary">Jump to Live Dashboard</a>
+        <a href="#problem" class="btn-muted">Read the Walkthrough</a>
+      </div>
+
+      <div class="stat-bar">
+        <div class="stat-cell">
+          <div class="stat-num">80<span>%</span> / 6<span>%</span></div>
+          <div class="stat-caption">Individual AI productivity gains vs. high performers achieving at least 5% EBIT impact (McKinsey, Aug 2026)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">6.0<span>mo</span> &rarr; 1.5<span>mo</span></div>
+          <div class="stat-caption">Average wait for a funding decision: annual budget lock vs. quarterly rolling gate (GitLab precedent)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">6<span>signals</span></div>
+          <div class="stat-caption">Real primary-sourced regulatory, buyer, channel, and procurement signals wired into this walkthrough</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- D11 DISCLAIMER BAND -->
+  <div class="band-mid" role="note" aria-label="Demonstration disclaimer">
+    <div class="container">
+      <div class="disclaimer-inner">
+        <div class="label-amber">Demonstration Scope</div>
+        <p>This is a demonstration of a commercial planning method built on primary public sources as of December 2026. The enterprise scenario for Being Human, commercial forecasts, and simulated Q2 2027 telemetry are illustrative. There is no intention to sell or monetise Being Human, no customer relationship is implied with any named bank, insurer, or vendor, and nothing here is legal advice.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 / PROBLEM STATEMENT -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">01 / Problem Statement</div>
+        <h2>Corporations are wired to <em>plan</em> and act, not sense and respond.</h2>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p class="lead">The obstacle is how corporate plans are funded and approved, not the plan itself. Clayton Christensen told Alan Amling that the greatest source of future success is the data that has not been created yet.</p>
+          <p>Conventional annual planning predicts data in October and locks budget against that prediction for twelve months. When external rules, buyer behaviour, or rival pricing shift in-year, teams defend the forecast rather than update the belief behind it.</p>
+        </div>
+        <div>
+          <p>AI tools have collapsed the cost of the Observe step. A small team can now produce a primary-sourced ICP, TAM SAM SOM, competitive map, and pricing architecture in days. Yet enterprise governance has not kept pace.</p>
+          <p>Charter's AI Pulse (October 2026) found that 34.8% of managers and 32.8% of executives already defer to AI over their own judgement. Without pre-agreed decision rules, faster synthesis simply produces faster arguments or plausible-sounding drift.</p>
+        </div>
+      </div>
+
+      <div class="three-col-grid">
+        <div class="grid-cell">
+          <div class="label-amber">01A / Observe</div>
+          <h3>Measure What Can Prove You Wrong</h3>
+          <p>Pair live telemetry with named external sensors and buyer truth. CRM loss codes often mislead: AuditBoard's no-decision losses traced to missing internal ROI proof, not price.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="label-amber">01B / Accept</div>
+          <h3>Set the Decision Rule Before the Split</h3>
+          <p>Every material signal receives one logged verdict: Accept, Reject, Watch, or Escalate. Pre-agreed falsifiers stop teams from reading new evidence to fit last year's story.</p>
+        </div>
+        <div class="grid-cell">
+          <div class="label-amber">01C / Act</div>
+          <h3>Fund in Tranches, Pair Asks With Stops</h3>
+          <p>Hold the annual spending envelope firm while moving bets at quarterly gates. Pair a GitLab-style rolling asks list with an explicit stop list so killed bets return capital to winning lanes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / PRODUCT & ANCHOR PREMISE -->
+  <section id="product" class="section section-band">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">02 / The Product &amp; Anchor</div>
+        <h2>The ICP is the <em>anchor</em>, and live reality feeds straight back into Product.</h2>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p class="lead">To stress-test Sense and Respond under maximum regulatory pressure, this walkthrough uses a real project: Being Human, a per-prompt AI scoring framework (Human Agency 60%, EU Legislative 25%, Ethical Conduct 15%), modelled as if productised for enterprise buyers.</p>
+          <p>One line in the ICP decides the entire regulatory weight. Sold to individuals for self-reflection, it is light-touch. Sold to employers to evaluate staff performance, it becomes a high-risk employment system under EU AI Act Annex III point 4(b), triggering conformity assessment, CE marking, Cyber Resilience Act duties, and works-council blocks.</p>
+        </div>
+        <div>
+          <p>The ICP does not sit at the start of a one-way waterfall. It assumes an initial offer to sell, feeds Product Design, sizes the market, defines the competitive set, and sets the value unit in Pricing Architecture.</p>
+          <p>Once deals run and customers go live, four sensors feed back continuously into the ICP, Product, and Pricing: a forward legislation register, verified win and loss evidence, route-to-market feedback, and live operational telemetry.</p>
+        </div>
+      </div>
+
+      <div class="pivot-grid">
+        <div class="pivot-col">
+          <div class="label">Initial Draft Hypothesis (v1.0)</div>
+          <h3 style="margin-top:0.35rem;">Individual Per-Prompt Self-Scorer</h3>
+          <ul class="pivot-list">
+            <li><span>Target Buyer</span><span>Second-line Risk or broad AI literacy teams</span></li>
+            <li><span>Value Unit</span><span>Per AI-enabled employee seat</span></li>
+            <li><span>Compliance Hook</span><span>EU AI Act Article 4 individual AI literacy</span></li>
+            <li><span>Channel</span><span>Direct or pure governance-platform OEM</span></li>
+            <li><span>Commercial Risk</span><span>Crushed by bundled Microsoft Viva Insights and USD 47M Larridin; trips Annex III 4(b) if used by HR</span></li>
+          </ul>
+        </div>
+        <div class="pivot-col">
+          <div class="label-amber">Post-Signal Enterprise Pivot (v0.2)</div>
+          <h3 style="margin-top:0.35rem;">Workflow Human-Control Assurance</h3>
+          <ul class="pivot-list">
+            <li><span>Target Buyer</span><span>Paired 1LoD operational AI governance + 2LoD Risk</span></li>
+            <li><span>Value Unit</span><span>Per assured regulated workflow + capped eval blocks</span></li>
+            <li><span>Compliance Hook</span><span>FCA/PRA oversight quality + Article 14 and 26 challenge proof</span></li>
+            <li><span>Channel</span><span>Priority 1 SI delivery alongside internal bank frameworks</span></li>
+            <li><span>White Space</span><span>Verified gap: proves whether reviewers caught seeded errors, challenged outputs, and made justified overrides</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / FOUR-STEP COMMERCIAL SPINE -->
+  <section id="spine" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">03 / Commercial Spine</div>
+        <h2>Four primary-grounded layers built before the <em>cockpit</em> runs.</h2>
+      </div>
+      <p style="margin-bottom:1.75rem;">Every figure below comes from primary public sources verified in December 2026 across four linked commercial documents. Inspect each layer to see how assumptions pass downstream from ICP to Pricing.</p>
+
+      <div class="tab-bar" role="tablist" aria-label="Commercial spine layers">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-spine="icp">01 ICP v0.2</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-spine="tam">02 TAM SAM SOM v0.2</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-spine="comp">03 Competitive v0.2</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-spine="price">04 Pricing v0.2</button>
+      </div>
+
+      <!-- TAB 1: ICP -->
+      <div class="tab-panel active" id="spine-icp" role="tabpanel">
+        <div class="stat-bar">
+          <div class="stat-cell">
+            <div class="stat-num">25<span>%+</span></div>
+            <div class="stat-caption">Oversight-critical AI share qualifier (50%+ ideal archetype)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">2,000<span>+</span></div>
+            <div class="stat-caption">AI-enabled staff on a sanctioned platform with central logging</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">1LoD<span>+2LoD</span></div>
+            <div class="stat-caption">Paired buying unit: operational governance owner + Risk challenger</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sub-Segment</th>
+                <th>Qualification</th>
+                <th>Commercial Reality (Primary Verified)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>Regulated workflow assurance</td>
+                <td><span class="tag tag-amber">Full Fit</span></td>
+                <td>UK/EU banks and insurers running AI in credit, claims, KYC, or complaints. HSBC (16 Nov 2026) explicitly hires an AI Monitoring and Governance Manager to evidence HITL modes and partner with 2LoD AI Risk.</td>
+              </tr>
+              <tr>
+                <td>Broad enterprise AI literacy rollouts</td>
+                <td><span class="tag">Partial</span></td>
+                <td>Regulation (EU) 2026/1744 (27 Jul 2026) revised Article 4 to disclaim guaranteed individual literacy, weakening compliance pull for broad workforce scoring.</td>
+              </tr>
+              <tr>
+                <td>IT and AI adoption analytics</td>
+                <td><span class="tag">Out of Scope</span></td>
+                <td>Microsoft bundles Viva Insights into Copilot licences; Larridin (USD 47M raised) competes on CIO/CFO spend and ROI telemetry.</td>
+              </tr>
+              <tr>
+                <td>HR and talent assessment</td>
+                <td><span class="tag tag-ink">Hard Disqualifier</span></td>
+                <td>Visible demand (KPMG, Accenture, Shopify, Meta), but triggers EU AI Act Annex III 4(b) high-risk employment duties from 2 Dec 2027 and European works-council friction.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: TAM SAM SOM -->
+      <div class="tab-panel" id="spine-tam" role="tabpanel">
+        <div class="stat-bar">
+          <div class="stat-cell">
+            <div class="stat-num">120<span>M USD</span></div>
+            <div class="stat-caption">Bottom-up Base TAM (1,600 parent groups; Gartner 2026 base USD 492M)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">18.9<span>M USD</span></div>
+            <div class="stat-caption">Global Base SAM (252 qualified groups; 113 in UK and EU)</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">525<span>k USD</span></div>
+            <div class="stat-caption">Year 3 exit Base SOM (7 signed groups; channel capacity binds)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Named UK/EU Operator</th>
+                <th>Verified Scale &amp; Status</th>
+                <th>Disclosed Governance Posture</th>
+                <th>Tier-1 Net ACV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>HSBC</td>
+                <td>16 Nov 2026 posting: HITL operating modes</td>
+                <td>1LoD AI Monitoring &amp; Governance + 2LoD AI Risk</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>Allianz</td>
+                <td>30 Nov 2026: ~100,000 monthly active AllianzGPT 2.0</td>
+                <td>Internal agent registration and human oversight controls</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>BBVA</td>
+                <td>30 Apr 2026: 120,000 rollout; 105,000+ trained</td>
+                <td>Talent &amp; Culture Transformation + Data leadership</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>Lloyds Banking Group</td>
+                <td>21 Oct 2025: ~30,000 M365 Copilot (93% active)</td>
+                <td>Internal safeguards and assurance frameworks</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>NatWest Group</td>
+                <td>15 Aug 2025: 10,000+ active internal AI enabler</td>
+                <td>Internal framework with Version 1 (80+ AI use cases)</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>Barclays</td>
+                <td>9 Jun 2025: 100,000 planned (15,000 initial)</td>
+                <td>Internal GenAI Centre of Excellence</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>BNP Paribas</td>
+                <td>24 Sep 2026: 65,000+ LLM@CIB available</td>
+                <td>Internal LLM-as-a-Service + central AI Committee</td>
+                <td>USD 105,000</td>
+              </tr>
+              <tr>
+                <td>Deutsche Bank</td>
+                <td>23 Sep 2025: ~5,000 DB Lumina Research users</td>
+                <td>Proprietary AI Access Layer (6 Nov 2026)</td>
+                <td>USD 105,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: COMPETITIVE -->
+      <div class="tab-panel" id="spine-comp" role="tabpanel">
+        <div class="stat-bar">
+          <div class="stat-cell">
+            <div class="stat-num">0<span> of 8</span></div>
+            <div class="stat-caption">Reviewed UK/EU Tier-1 banks disclosing Credo, Holistic, OneTrust, or watsonx.governance</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">55<span>%</span> vs 40<span>%</span></div>
+            <div class="stat-caption">Locked-in share revised upward for pure OEM vs. held at 40% for hybrid SI + OEM</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">Priority <span>1</span></div>
+            <div class="stat-caption">SI delivery alongside internal bank frameworks (Version 1, Datatrust, CGI, CBTW)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Competitor / Alternative</th>
+                <th>What It Actually Covers (Dec 2026)</th>
+                <th>Verified Gap for Being Human</th>
+                <th>Threat</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>Manual 2LoD sampling &amp; internal builds</td>
+                <td>Internal AI committees, access gateways, SI lifecycle controls (Version 1, CGI, Datatrust)</td>
+                <td>Cannot scale manual file sampling across thousands of daily agentic decisions</td>
+                <td><span class="tag tag-amber">High</span></td>
+              </tr>
+              <tr>
+                <td>Microsoft Purview &amp; Foundry</td>
+                <td>Content-risk DLP, EU AI Act checklists (17 Nov 2025), preview human approval (Ignite 2026)</td>
+                <td>No native measure of reviewer challenge quality, seeded-error catch, or override rationale</td>
+                <td><span class="tag tag-amber">High</span></td>
+              </tr>
+              <tr>
+                <td>Model governance platforms</td>
+                <td>Credo AI, Holistic AI, OneTrust, IBM watsonx.governance: inventories and model risk</td>
+                <td>Govern systems, not live human judgement; IBM European bank cases were OpenPages / Assistant</td>
+                <td><span class="tag">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Larridin &amp; Worklytics</td>
+                <td>Larridin metadata Prompt Quality 0 to 100 (USD 47M); Worklytics team groups 5 to 8+</td>
+                <td>Zero prompt/decision verification; no confirmed UK/EU Tier-1 banking risk buyers</td>
+                <td><span class="tag">Medium</span></td>
+              </tr>
+              <tr>
+                <td>Workera Ambient &amp; task tests</td>
+                <td>Content-informed email/Slack skill signals for CHRO/CLO; bounded hiring tests</td>
+                <td>Talent capability coaching, not auditable decision-level regulatory assurance</td>
+                <td><span class="tag">Low</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: PRICING -->
+      <div class="tab-panel" id="spine-price" role="tabpanel">
+        <div class="stat-bar">
+          <div class="stat-cell">
+            <div class="stat-num">75<span>k</span> / 150<span>k</span></div>
+            <div class="stat-caption">Core (3 workflows) and Tier-1 (5 workflows) gross ACV in USD</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">125<span>%</span></div>
+            <div class="stat-caption">Opt-in annual spending ceiling; written top-up required, no silent overages</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num">10<span>-20%</span></div>
+            <div class="stat-caption">SI referral anchor (Year-1 collected net software) vs. 20-30% VAR resale</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture Layer</th>
+                <th>Structure</th>
+                <th>Commercial &amp; Regulatory Grounding</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-highlight">
+                <td>Primary Value Unit</td>
+                <td>Per assured regulated workflow</td>
+                <td>Aligns with HITL gates and IBM/Credo use-case units; avoids per-seat tax and works-council friction.</td>
+              </tr>
+              <tr>
+                <td>Secondary Volumetric</td>
+                <td>50,000-event evaluation packs (USD 8,000)</td>
+                <td>15% soft buffer above 100k/250k allowance; written top-up prevents surprise bills (Bain Aug 2026).</td>
+              </tr>
+              <tr>
+                <td>Enterprise Ceiling</td>
+                <td>EAA cap USD 300k to 400k above 15 workflows</td>
+                <td>Protects buy-vs-build economics for mega-banks (BBVA, Barclays, Allianz).</td>
+              </tr>
+              <tr>
+                <td>Paid Technical Pilot</td>
+                <td>90-day single workflow at USD 20k to 25k</td>
+                <td>De-risks scope only; does not bypass procurement (Deutsche Bank EUR 10k controls; DORA Reg 2025/532).</td>
+              </tr>
+              <tr>
+                <td>Channel Economics</td>
+                <td>Two-track: SI referral/VAR vs. IBM OEM</td>
+                <td>Published 3% AWS/Azure Marketplace fee separated from negotiated partner margin (IBM publishes no OEM split).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / INTERACTIVE SENSE & RESPOND DASHBOARD -->
+  <section id="dashboard" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="label-amber">04 / Live Operating Cockpit</div>
+        <h2>Watch one signal ripple from the <em>ICP</em> through the whole business.</h2>
+      </div>
+
+      <!-- Controls -->
+      <div class="dash-controls">
+        <div>
+          <div class="label" style="margin-bottom:0.4rem;">Operating Mode</div>
+          <div class="mode-switch" role="group" aria-label="Operating mode comparison">
+            <button type="button" id="modeSR" class="mode-btn sr-active" aria-pressed="true">Sense &amp; Respond (Active)</button>
+            <button type="button" id="modePA" class="mode-btn" aria-pressed="false">Plan &amp; Act (Static Annual)</button>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button type="button" id="prevStep" class="btn-muted">&larr; Prev Signal</button>
+          <span id="stepCounter" class="label" style="min-width:86px; text-align:center;">Step 1 / 8</span>
+          <button type="button" id="nextStep" class="btn-outline">Next Signal &rarr;</button>
+        </div>
+      </div>
+
+      <div id="planFreezeBanner" class="plan-freeze-banner" role="status">
+        Plan and Act mode active: the October annual budget locks assumptions, channel spend, and product scope until next year's review. Incoming signals accumulate without reallocation while average decision wait stays at 6.0 months.
+      </div>
+
+      <!-- Signal Timeline Strip -->
+      <div class="timeline-strip" id="timelineStrip" role="navigation" aria-label="Signal timeline"></div>
+
+      <!-- Active Signal Verdict Card -->
+      <div class="verdict-panel" id="verdictPanel"></div>
+
+      <!-- Live Commercial Economics Impact Strip -->
+      <div class="stat-bar four-col econ-strip" id="econStrip" aria-label="Live commercial economics"></div>
+
+      <!-- Interactive SVG Dependency Map -->
+      <div class="flow-box">
+        <div class="flow-head">
+          <div>
+            <div class="label-amber">Dependency Flow Map</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:0.2rem;">Highlighted nodes show where the active signal hits. Click any node to inspect its current state and parent assumptions.</div>
+          </div>
+          <div class="label" id="flowImpactLabel">Impacted Nodes: None (Baseline)</div>
+        </div>
+
+        <div class="flow-svg-wrap">
+          <svg class="flow-svg" viewBox="0 0 960 250" role="img" aria-label="Commercial dependency flow map from Forward Notice through ICP, Product, TAM SAM SOM, Competitive, Pricing, Deal, and Live Customer feedback loop">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--rule)"/>
+              </marker>
+              <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+
+            <!-- Edges -->
+            <path id="edge-fn-icp" class="flow-edge" d="M 150 56 L 198 56" marker-end="url(#arrow)"/>
+            <path id="edge-icp-tam" class="flow-edge" d="M 328 56 L 368 56" marker-end="url(#arrow)"/>
+            <path id="edge-tam-comp" class="flow-edge" d="M 498 56 L 538 56" marker-end="url(#arrow)"/>
+            <path id="edge-comp-price" class="flow-edge" d="M 668 56 L 708 56" marker-end="url(#arrow)"/>
+            <path id="edge-price-live" class="flow-edge" d="M 838 56 L 870 56 L 870 156 L 838 156" marker-end="url(#arrow)"/>
+
+            <!-- Two-way ICP <-> Product -->
+            <path id="edge-icp-prod" class="flow-edge" d="M 263 92 L 263 136" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+            <!-- Product <-> Pricing -->
+            <path id="edge-prod-price" class="flow-edge" d="M 338 164 L 773 164 L 773 94" marker-end="url(#arrow)"/>
+            <!-- In-life feedback loop -->
+            <path id="edge-live-loop" class="flow-edge" stroke-dasharray="4 3" d="M 708 188 L 708 226 L 235 226 L 235 94" marker-end="url(#arrow)"/>
+
+            <!-- Loop Label -->
+            <text x="470" y="219" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" letter-spacing="0.09em" fill="var(--muted)">IN-LIFE FEEDBACK LOOP: WIN/LOSS, RTM FEEDBACK, LIVE TELEMETRY, LEGISLATION</text>
+
+            <!-- Nodes -->
+            <g class="flow-node" data-node="fn" tabindex="0" role="button" aria-label="Forward Notice legislation register">
+              <rect x="16" y="20" width="134" height="72"/>
+              <text x="26" y="39" class="node-kicker">Sensor</text>
+              <text x="26" y="59" class="node-title">Forward Notice</text>
+              <text id="sub-fn" x="26" y="76" class="node-sub">EU AI Act, CRA, PLD</text>
+            </g>
+
+            <g class="flow-node" data-node="icp" tabindex="0" role="button" aria-label="ICP anchor node">
+              <rect x="200" y="20" width="128" height="72"/>
+              <text x="210" y="39" class="node-kicker">Anchor</text>
+              <text x="210" y="59" class="node-title">ICP Anchor</text>
+              <text id="sub-icp" x="210" y="76" class="node-sub">2LoD Risk (v0.1)</text>
+            </g>
+
+            <g class="flow-node" data-node="tam" tabindex="0" role="button" aria-label="TAM SAM SOM node">
+              <rect x="370" y="20" width="128" height="72"/>
+              <text x="380" y="39" class="node-kicker">Sizing</text>
+              <text x="380" y="59" class="node-title">TAM SAM SOM</text>
+              <text id="sub-tam" x="380" y="76" class="node-sub">USD 420k 3y SOM</text>
+            </g>
+
+            <g class="flow-node" data-node="comp" tabindex="0" role="button" aria-label="Competitive landscape node">
+              <rect x="540" y="20" width="128" height="72"/>
+              <text x="550" y="39" class="node-kicker">Displacement</text>
+              <text x="550" y="59" class="node-title">Competitive</text>
+              <text id="sub-comp" x="550" y="76" class="node-sub">OEM 40% lock-in</text>
+            </g>
+
+            <g class="flow-node" data-node="price" tabindex="0" role="button" aria-label="Pricing architecture node">
+              <rect x="710" y="20" width="128" height="72"/>
+              <text x="720" y="39" class="node-kicker">Monetisation</text>
+              <text x="720" y="59" class="node-title">Pricing</text>
+              <text id="sub-price" x="720" y="76" class="node-sub">USD 60k net ACV</text>
+            </g>
+
+            <g class="flow-node" data-node="prod" tabindex="0" role="button" aria-label="Product design node">
+              <rect x="200" y="138" width="138" height="58"/>
+              <text x="210" y="156" class="node-kicker">Two-Way Loop</text>
+              <text x="210" y="175" class="node-title">Product Design</text>
+              <text id="sub-prod" x="210" y="188" class="node-sub">v1.0 prompt scorer</text>
+            </g>
+
+            <g class="flow-node" data-node="live" tabindex="0" role="button" aria-label="RTM, Deal and Live Customer node">
+              <rect x="708" y="138" width="130" height="58"/>
+              <text x="718" y="156" class="node-kicker">Execution</text>
+              <text x="718" y="175" class="node-title">RTM &amp; Live</text>
+              <text id="sub-live" x="718" y="188" class="node-sub">Pre-pilot OEM plan</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="node-inspector" id="nodeInspector"></div>
+      </div>
+
+      <!-- M1-M4 Learning Scorecard -->
+      <div class="stat-bar four-col" style="margin-bottom:2rem;" id="scorecardBar"></div>
+
+      <!-- 5 Operational Instrument Tabs -->
+      <div class="tab-bar" role="tablist" aria-label="Sense and Respond operational instruments">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-inst="assumptions">Assumption Register</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-inst="legislation">Forward Notice Register</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-inst="gate">Quarterly Gate (Asks &amp; Stops)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-inst="cadence">Decision-Speed Map</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-inst="log">Decision Log</button>
+      </div>
+
+      <div class="tab-panel active" id="inst-assumptions" role="tabpanel"></div>
+      <div class="tab-panel" id="inst-legislation" role="tabpanel"></div>
+      <div class="tab-panel" id="inst-gate" role="tabpanel"></div>
+      <div class="tab-panel" id="inst-cadence" role="tabpanel"></div>
+      <div class="tab-panel" id="inst-log" role="tabpanel"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="label">Tim Wood / Plan &amp; Act to Sense &amp; Respond / Demo Build Dec 2026</div>
+      <ul class="footer-links">
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#product">Being Human</a></li>
+        <li><a href="#spine">Commercial Spine</a></li>
+        <li><a href="#dashboard">Cockpit</a></li>
+      </ul>
+    </div>
+    <p style="font-size:0.75rem; margin-top:1rem; max-width:none;">Primary frameworks: Alan Amling via Clayton Christensen (Observe, Accept, Act), GitLab FP&amp;A (quarterly rolling asks), Sequoia Capital (Grady, Huang, Bek), McKinsey (Aug 2026), Charter AI Pulse (Oct 2026), EUR-Lex Regulation (EU) 2026/1744, FCA (Oct/Dec 2026), PRA (Nov 2026), DORA Delegated Regulation (EU) 2025/532. Demonstration only; not legal advice.</p>
+  </div>
+</footer>
+
+<script id="sr-data" type="application/json">
+{
+  "nodes": {
+    "fn": {
+      "name": "Forward Notice Register",
+      "owner": "Regulatory Sensor Lead",
+      "baseState": "Tracks EU AI Act (2024/1689), CRA (2024/2847), and PLD (2024/2853) as static baseline dates.",
+      "parentAssumptions": ["A2", "A6"]
+    },
+    "icp": {
+      "name": "ICP Anchor",
+      "owner": "Commercial Strategy Lead",
+      "baseState": "v0.1 assumes 2LoD Risk (CRO) is the sole buyer, driven by EU AI Act Article 4 literacy and 25%+ oversight-critical share.",
+      "parentAssumptions": ["A1", "A2", "A6"]
+    },
+    "prod": {
+      "name": "Product Design",
+      "owner": "Product & Assurance Lead",
+      "baseState": "Being Human v1.0: individual per-prompt self-scoring (60% HA / 25% EU / 15% Conduct). Known QA halo collapse (r >= 0.78).",
+      "parentAssumptions": ["A3", "A6"]
+    },
+    "tam": {
+      "name": "TAM / SAM / SOM",
+      "owner": "Commercial Operations",
+      "baseState": "Global TAM USD 120M, SAM USD 18.9M (113 UK/EU groups), 40% locked-in share, 3-year SOM USD 525k (7 wins, Low USD 96k).",
+      "parentAssumptions": ["A4", "A5"]
+    },
+    "comp": {
+      "name": "Competitive Landscape",
+      "owner": "Competitive Intelligence",
+      "baseState": "Assumes adoption tools only count seats and packaged governance platforms (Credo, Holistic, OneTrust, IBM) are installed in Tier-1 banks.",
+      "parentAssumptions": ["A3", "A4"]
+    },
+    "price": {
+      "name": "Pricing Architecture",
+      "owner": "Monetisation Lead",
+      "baseState": "Tests per-seat vs. per-workflow pricing; assumes sub-USD 30k pilot bypasses bank procurement and 30% OEM haircut.",
+      "parentAssumptions": ["A5", "A7", "A8"]
+    },
+    "live": {
+      "name": "RTM, Deals & Live Telemetry",
+      "owner": "CRO & Delivery Partners",
+      "baseState": "No verified paying customer yet; planned entry via governance-platform OEM channel.",
+      "parentAssumptions": ["A4", "A6", "A8"]
+    }
+  },
+  "signals": [
+    {
+      "id": "T0",
+      "code": "T0",
+      "date": "Baseline",
+      "short": "Initial Plan & Act v0.1",
+      "title": "Static annual baseline locked before external validation signals arrive.",
+      "source": "Initial v0.1 commercial spine draft (Being Human enterprise scenario).",
+      "verdict": "HOLD",
+      "cadence": "ANNUAL",
+      "doctrine": "Commit to direction and annual budget envelope (USD 300k); hold every plan number as a testable hypothesis.",
+      "action": "Eight load-bearing assumptions logged in the register with owners and check dates. Initial USD 300k envelope allocated across v0.1 bets.",
+      "impactedNodes": [],
+      "impactedEdges": [],
+      "scorecard": { "m1": "N/A", "m2": 12, "m3": 0, "m4": 0 },
+      "economics": {
+        "samGroups": 85, "samDelta": "Base", "samNote": "Includes broad AI literacy + workflow buyers",
+        "som": 420, "somDelta": "Base", "somNote": "7 wins x USD 60k initial net ACV",
+        "gm": 82, "gmDelta": "Base", "gmNote": "18% COGS: basic cloud hosting, single LLM judge",
+        "posture": "GO / UNTESTED", "postureNote": "Envelope USD 300k; 1.4x Year 3 SOM cover", "isKill": false
+      },
+      "svgSubs": {
+        "fn": "EU AI Act, CRA, PLD", "icp": "2LoD Risk (v0.1)", "tam": "USD 420k 3y SOM",
+        "comp": "OEM 40% lock-in", "price": "USD 60k net ACV", "prod": "v1.0 prompt scorer", "live": "Pre-pilot OEM plan"
+      },
+      "nodeUpdates": {},
+      "assumptionUpdates": {},
+      "betUpdates": {}
+    },
+    {
+      "id": "S1",
+      "code": "S1",
+      "date": "27 Jul 2026",
+      "short": "Digital Omnibus (EU)",
+      "title": "Regulation (EU) 2026/1744 enters into force: Annex III moved to 2 Dec 2027 and Article 4 softened.",
+      "source": "EUR-Lex CELEX 32026R1744 (adopted 8 Jul 2026, OJ 24 Jul 2026, in force 27 Jul 2026).",
+      "verdict": "ACCEPT",
+      "cadence": "EVENT-TRIGGERED",
+      "doctrine": "Separate regulatory fact from compliance fear; drop claims contradicted by primary statutory text.",
+      "action": "Falsified A2 (Article 4 mandatory individual literacy). Contestable SAM drops from 85 to 68 groups as broad literacy buyers exit; retired Art 4 campaign (returning USD 60k).",
+      "impactedNodes": ["fn", "icp", "tam", "price"],
+      "impactedEdges": ["edge-fn-icp", "edge-icp-tam"],
+      "scorecard": { "m1": "5d", "m2": 28, "m3": 20, "m4": 1 },
+      "economics": {
+        "samGroups": 68, "samDelta": "-17 ops", "samNote": "Broad Art 4 literacy segment removed from SAM",
+        "som": 420, "somDelta": "Flat", "somNote": "Capacity (28 ops) still binds; Art 4 bet killed",
+        "gm": 82, "gmDelta": "Flat", "gmNote": "18% COGS unchanged; marketing spend cut USD 60k",
+        "posture": "RE-PHASE", "postureNote": "USD 60k freed from B1 stop for product pivot", "isKill": false
+      },
+      "svgSubs": {
+        "fn": "Omnibus: 2 Dec 27", "icp": "Workflows only", "tam": "68 contestable ops"
+      },
+      "nodeUpdates": {
+        "fn": "Reg (EU) 2026/1744 logged as primary law: Annex III effective 2 Dec 2027; Art 4 disclaims guaranteed individual literacy.",
+        "icp": "Sub-segment 2 (broad AI literacy) downgraded to Partial. Core focus narrowed to supervised decision workflows.",
+        "tam": "Contestable UK/EU SAM narrowed from 85 to 68 groups after removing pure Article 4 literacy buyers.",
+        "price": "Removed Article 4 compliance urgency from value messaging; anchored ROI on manual 2LoD sampling displacement."
+      },
+      "assumptionUpdates": {
+        "A2": { "status": "FALSIFIED", "note": "Revised Art 4(1) expressly disclaims guaranteeing any individual literacy level." }
+      },
+      "betUpdates": {
+        "B1": { "status": "STOPPED", "allocated": 0, "note": "Killed: Art 4 individual literacy sales campaign returned USD 60k to envelope." }
+      }
+    },
+    {
+      "id": "S2",
+      "code": "S2",
+      "date": "19 Nov 2026",
+      "short": "FCA/PRA & CRA COGS",
+      "title": "FCA/PRA oversight quality plus CRA 24h/72h reporting & Art 26 logs raise compliance COGS.",
+      "source": "FCA (19 Oct / 1 Dec 2026); PRA (19 Nov 2026, non-formal); CRA Art 14 (11 Sep 2026); PLD (9 Dec 2026).",
+      "verdict": "ACCEPT",
+      "cadence": "QUARTERLY GATE",
+      "doctrine": "Price and engineer for real regulatory delivery costs; never hide compliance COGS inside SaaS margin assumptions.",
+      "action": "Validated supervisory pull for effective challenge logs, but CRA vulnerability monitoring, 6-month immutable audit logs, and dual-model validation lift COGS from 18% to 26% (Gross Margin 82% to 74%).",
+      "impactedNodes": ["fn", "icp", "prod", "price"],
+      "impactedEdges": ["edge-fn-icp", "edge-icp-prod", "edge-prod-price"],
+      "scorecard": { "m1": "7d", "m2": 45, "m3": 20, "m4": 1 },
+      "economics": {
+        "samGroups": 68, "samDelta": "Flat", "samNote": "UK/EU supervised banking & insurance confirmed",
+        "som": 420, "somDelta": "Flat", "somNote": "ACV not yet repriced; margin compressed",
+        "gm": 74, "gmDelta": "-8pp COGS", "gmNote": "26% COGS: CRA 24h reporting, 6m logs, dual-model judge",
+        "posture": "RE-ENGINEER", "postureNote": "COGS jump forces higher ACV value unit", "isKill": false
+      },
+      "svgSubs": {
+        "fn": "FCA/PRA + CRA live", "prod": "Dual-model + 6m log", "price": "GM 74% (COGS +8pp)"
+      },
+      "nodeUpdates": {
+        "fn": "Added FCA (19 Oct / 1 Dec 2026), PRA (19 Nov 2026), CRA Art 14 (11 Sep 2026), and PLD (9 Dec 2026).",
+        "icp": "UK and EU supervised banking and insurance confirmed as priority geographic wedge.",
+        "prod": "Added CRA 24h/72h security telemetry, Art 26 6-month immutable audit logs, and second-model validation (lifting COGS +8pp).",
+        "price": "Gross margin compressed from 82% to 74%; per-seat pricing can no longer absorb compliance and dual-model compute."
+      },
+      "assumptionUpdates": {
+        "A3": { "status": "TESTED", "note": "FCA/PRA confirm oversight-quality gap; compliance COGS jump +8pp." }
+      },
+      "betUpdates": {
+        "B2": { "status": "SCALED", "allocated": 110000, "note": "Scaled using returned B1 tranche: build workflow challenge schema + CRA/Art 26 logging." }
+      }
+    },
+    {
+      "id": "S3",
+      "code": "S3",
+      "date": "16 Nov 2026",
+      "short": "HSBC Role & MSFT Ignite",
+      "title": "HSBC puts HITL evidence in 1LoD partnering with 2LoD; Microsoft Ignite 2026 & Larridin narrow white space.",
+      "source": "HSBC Sheffield posting (16 Nov 2026); Microsoft Ignite (17 Nov 2026); Larridin Series A USD 30M (2 Nov 2026).",
+      "verdict": "ACCEPT",
+      "cadence": "QUARTERLY GATE",
+      "doctrine": "Compete only where structural differentiation holds; pivot Product and Pricing when market evidence invalidates v1.0.",
+      "action": "Falsified A1 (2LoD sole buyer). Pivoted to workflow-level human-control assurance for paired 1LoD+2LoD buyers; repriced to USD 75k Core / USD 150k Tier-1 gross, lifting 3-Year Base SOM from USD 420k to USD 525k.",
+      "impactedNodes": ["icp", "prod", "comp", "price", "tam"],
+      "impactedEdges": ["edge-icp-prod", "edge-icp-tam", "edge-tam-comp", "edge-comp-price"],
+      "scorecard": { "m1": "6d", "m2": 64, "m3": 20, "m4": 3 },
+      "economics": {
+        "samGroups": 68, "samDelta": "Flat", "samNote": "Paired 1LoD+2LoD buyer sharpens qualification",
+        "som": 525, "somDelta": "+USD 105k", "somNote": "Workflow repricing lifts avg net ACV USD 60k -> 75k",
+        "gm": 76, "gmDelta": "+2pp", "gmNote": "Higher workflow ACV absorbs CRA/logging COGS",
+        "posture": "PIVOT / GO", "postureNote": "SOM rises to USD 525k (1.75x annual envelope)", "isKill": false
+      },
+      "svgSubs": {
+        "icp": "Paired 1LoD + 2LoD", "prod": "Workflow assurance", "tam": "USD 525k 3y SOM",
+        "comp": "MSFT/Larridin gap", "price": "USD 75k net ACV"
+      },
+      "nodeUpdates": {
+        "icp": "Buyer redefined as paired unit: 1LoD AI Monitoring & Governance (control owner) + 2LoD AI Risk (challenger).",
+        "prod": "Pivoted away from v1.0 individual per-prompt scorer (halo collapse r >= 0.78) to workflow-level control assurance.",
+        "tam": "3-Year Base SOM rises from USD 420k to USD 525k as workflow-based assurance lifts weighted net ACV to USD 75k.",
+        "comp": "Microsoft Purview/Foundry covers EU AI Act checklists and approval clicks; Larridin covers metadata prompt quality. White space narrowed strictly to human-challenge effectiveness.",
+        "price": "Repriced to Core USD 75k (3 workflows) and Tier-1 USD 150k (5 workflows) gross ACV, restoring Gross Margin to 76%."
+      },
+      "assumptionUpdates": {
+        "A1": { "status": "FALSIFIED", "note": "HSBC 1LoD owns HITL mode progression while partnering with independent 2LoD AI Risk." },
+        "A3": { "status": "PROVEN", "note": "Verified white space sits strictly in human challenge, seeded-error catch, and override quality." }
+      },
+      "betUpdates": {}
+    },
+    {
+      "id": "S4",
+      "code": "S4",
+      "date": "2 Dec 2026",
+      "short": "0 of 8 Banks on OEM",
+      "title": "Zero of 8 UK/EU Tier-1 banks disclose packaged governance platforms; internal builds & SIs dominate.",
+      "source": "Primary disclosures: NatWest/Version 1, Deutsche Bank AI Access Layer, BNP Paribas, AllianzGPT 2.0, CGI, Datatrust, CBTW.",
+      "verdict": "ESCALATE",
+      "cadence": "QUARTERLY GATE",
+      "doctrine": "Match route to market to actual buyer architecture; stop funding channels that lack verified installed base.",
+      "action": "Falsified A4 (pure OEM). Pure-OEM lock-in jumps 40% to 55% (cutting Contestable SAM to 51 ops & Low SOM to USD 72k). Killed pure-OEM bet; shifted to Priority 1 SI referral (10% to 20% + 3% marketplace vs. 30% OEM), lifting net ACV to USD 86k and Base SOM to USD 602k.",
+      "impactedNodes": ["tam", "comp", "price", "live"],
+      "impactedEdges": ["edge-tam-comp", "edge-comp-price", "edge-price-live"],
+      "scorecard": { "m1": "4d", "m2": 76, "m3": 40, "m4": 4 },
+      "economics": {
+        "samGroups": 51, "samDelta": "-17 OEM -> 68 SI", "samNote": "Pure OEM shrinks to 51; SI pivot restores 68",
+        "som": 602, "somDelta": "+USD 77k", "somNote": "SI referral (15% + 3% mkt) lifts net ACV USD 75k -> 86k",
+        "gm": 76, "gmDelta": "Flat", "gmNote": "SI bills implementation separately; software GM holds",
+        "posture": "REALLOCATE", "postureNote": "USD 90k moved from stopped OEM bet B3 to SI bet B4", "isKill": false
+      },
+      "svgSubs": {
+        "tam": "USD 602k SOM (SI)", "comp": "SI P1 / IBM OEM P2", "price": "USD 86k net (SI)", "live": "Datatrust/CGI/V1"
+      },
+      "nodeUpdates": {
+        "tam": "Pure-OEM locked-in revised 40% to 55% (51 contestable groups; Low SOM USD 72k). Hybrid SI + OEM restores 68 groups and lifts Base SOM to USD 602k via higher net ACV.",
+        "comp": "IBM European cases (Zurich OpenPages, NatWest Assistant) confirmed as product false positives. SI delivery ranked Priority 1.",
+        "price": "Split channel terms: Priority 1 SI referral (10% to 20% Year-1 net software + 3% marketplace = ~82% net) vs. Priority 2 IBM OEM scenario (70% net).",
+        "live": "Target partner outreach shifted to Datatrust Associates, CGI, Version 1, and CBTW delivery teams."
+      },
+      "assumptionUpdates": {
+        "A4": { "status": "FALSIFIED", "note": "0 of 8 Tier-1 UK/EU banks disclose Credo/Holistic/OneTrust/watsonx.governance; internal builds dominate." }
+      },
+      "betUpdates": {
+        "B3": { "status": "STOPPED", "allocated": 0, "note": "Killed pure-OEM-only integration bet; returned USD 90k to envelope." },
+        "B4": { "status": "SCALED", "allocated": 120000, "note": "New Ask funded from B3 stop: SI connector pack (Version 1 / Datatrust / CGI) + 3% cloud marketplace path." }
+      }
+    },
+    {
+      "id": "S5",
+      "code": "S5",
+      "date": "4 Dec 2026",
+      "short": "Bank Procurement Gate",
+      "title": "Deutsche Bank EUR 10k controls, DORA subcontracting, and HFS/Bain evidence add onboarding COGS.",
+      "source": "Deutsche Bank (14 Apr 2025); Barclays (14 Apr 2026); DORA Reg (EU) 2025/532; Bain (10 Aug 2026); HFS/Capgemini (21 Sep 2026).",
+      "verdict": "ACCEPT",
+      "cadence": "WEEKLY",
+      "doctrine": "Greater adaptability needs stronger commitments: give banks predictable spending caps and transparent DORA chains.",
+      "action": "Falsified A7 (cheap pilot bypasses procurement). DORA ICT third-party risk packs and VPC support trim Gross Margin to 71%; locked capped hybrid pricing (125% ceiling, written top-up).",
+      "impactedNodes": ["fn", "price", "live"],
+      "impactedEdges": ["edge-comp-price", "edge-price-live"],
+      "scorecard": { "m1": "3d", "m2": 84, "m3": 40, "m4": 5 },
+      "economics": {
+        "samGroups": 68, "samDelta": "Flat", "samNote": "Hybrid SI + OEM route preserves 68 contestable ops",
+        "som": 602, "somDelta": "Flat", "somNote": "Sales cycle locked at 9m; USD 25k technical pilot",
+        "gm": 71, "gmDelta": "-5pp COGS", "gmNote": "29% COGS: DORA subcontracting audit packs + VPC ops",
+        "posture": "COMMIT TERMS", "postureNote": "125% spending cap + written top-up de-risks CFO sign-off", "isKill": false
+      },
+      "svgSubs": {
+        "fn": "DORA Reg 2025/532", "price": "125% cap / 71% GM", "live": "9m cycle / PO gate"
+      },
+      "nodeUpdates": {
+        "fn": "Added DORA Delegated Regulation (EU) 2025/532: subcontracting through an SI never transfers the bank's regulatory liability.",
+        "price": "Capped hybrid base + 50k eval blocks (125% ceiling, written top-up). DORA audit packs and VPC ops trim Gross Margin from 76% to 71%.",
+        "live": "Sales qualification script updated to ask sponsor signing authority, risk-review trigger, and PO onboarding separately."
+      },
+      "assumptionUpdates": {
+        "A7": { "status": "FALSIFIED", "note": "Deutsche Bank controls start at EUR 10k p.a.; low price never bypasses regulated onboarding." },
+        "A8": { "status": "TESTED", "note": "HFS/Capgemini (82% licence/SLA/FTE) and Bain (capacity + overages) support opt-in capped hybrid." }
+      },
+      "betUpdates": {}
+    },
+    {
+      "id": "S6",
+      "code": "S6",
+      "date": "Q2 2027 (Sim)",
+      "short": "HR Drift & Seat Drop",
+      "title": "Simulated live pilot asks to export individual scores to HR while AI automation flattens headcount.",
+      "source": "Illustrative in-life customer telemetry scenario demonstrating the closed loop back to Doctrine, ICP, and Pricing.",
+      "verdict": "REJECT",
+      "cadence": "PER EVENT",
+      "doctrine": "Hard disqualifier enforced: reject Annex III 4(b) employment scoring; protect workflow-based monetisation against seat compression.",
+      "action": "Rejected HR export (avoiding Annex III 4(b) liability). Live workflow expansion (3 to 6 workflows) lifts account gross ACV +72% (USD 75k to USD 129k) despite -4% headcount, raising 3-Year SOM to USD 756k.",
+      "impactedNodes": ["live", "icp", "prod", "price", "tam"],
+      "impactedEdges": ["edge-live-loop", "edge-icp-prod", "edge-prod-price"],
+      "scorecard": { "m1": "2d", "m2": 92, "m3": 40, "m4": 5 },
+      "economics": {
+        "samGroups": 68, "samDelta": "Flat", "samNote": "HR boundary held; workflow archetype validated",
+        "som": 756, "somDelta": "+USD 154k", "somNote": "Workflow step-ups lift weighted net ACV to USD 108k",
+        "gm": 75, "gmDelta": "+4pp", "gmNote": "Expansion workflows carry 85% incremental margin",
+        "posture": "SCALE / PROVEN", "postureNote": "2.5x Year 3 SOM vs. USD 300k envelope", "isKill": false
+      },
+      "svgSubs": {
+        "icp": "HR export blocked", "tam": "USD 756k 3y SOM", "price": "ACV +72% (6 flows)",
+        "prod": "5-8+ group floor", "live": "Seats -4%, flows +100%"
+      },
+      "nodeUpdates": {
+        "live": "Live pilot telemetry: headcount flat (-4%), assured workflows +100% (3 to 6). HR export request logged and refused under contract terms.",
+        "icp": "Doctrine filter held: HR scoring remains excluded as a separate product line; workflow assurance archetype confirmed.",
+        "tam": "3-Year Base SOM expands to USD 756k as live accounts graduate from 3 to 6 assured workflows.",
+        "prod": "Enforced technical 5 to 8+ group aggregation floor and stripped individual export endpoints.",
+        "price": "Per-workflow expansion triggered automatically (3 to 6 workflows: USD 75k to USD 129k gross ACV) despite falling seat counts, lifting Gross Margin back to 75%."
+      },
+      "assumptionUpdates": {
+        "A5": { "status": "PROVEN", "note": "Workflow expansion lifted ACV +72% while per-seat pricing would have contracted 4%." },
+        "A6": { "status": "PROVEN", "note": "Hard contractual boundary prevented silent drift into Annex III 4(b) provider liability." }
+      },
+      "betUpdates": {
+        "B5": { "status": "ACTIVE", "allocated": 70000, "note": "Funded inside flat USD 300k envelope: build automated workflow step-up metering and DPIA pack." }
+      }
+    },
+    {
+      "id": "S7",
+      "code": "S7",
+      "date": "Stress Test",
+      "short": "Kill Trigger (Sim)",
+      "title": "Worst-case stress test: Microsoft ships native Art 14 challenge scoring & CRA/Annex III COGS breach floor.",
+      "source": "Simulated Revision Trigger (Pricing Architecture v0.2 Sec 8): Microsoft native Purview Art 14 module + full conformity COGS.",
+      "verdict": "KILL PRODUCT",
+      "cadence": "QUARTERLY GATE",
+      "doctrine": "Killing a bet must be safe when its falsifier fires: stop capital burn when 3-Year SOM falls below the annual investment envelope.",
+      "action": "Pre-agreed kill criterion fired on B2. Microsoft bundling lifts lock-in to 80% (Contestable SAM collapses 68 to 14 ops); CRA CE + conformity COGS crush Gross Margin to 44%; 3-Year SOM drops to USD 168k (< USD 300k envelope). Product killed; capital returned.",
+      "impactedNodes": ["fn", "comp", "tam", "price", "prod"],
+      "impactedEdges": ["edge-fn-icp", "edge-tam-comp", "edge-comp-price", "edge-prod-price"],
+      "scorecard": { "m1": "14d", "m2": 100, "m3": 100, "m4": 6 },
+      "economics": {
+        "samGroups": 14, "samDelta": "-54 ops", "samNote": "80% lock-in collapses contestable SAM below capacity",
+        "som": 168, "somDelta": "-USD 588k", "somNote": "Below USD 300k annual envelope (unviable)",
+        "gm": 44, "gmDelta": "-31pp COGS", "gmNote": "56% COGS: CRA CE audits + price war compression",
+        "posture": "KILL PRODUCT", "postureNote": "Capital returned at Quarterly Gate; burn halted", "isKill": true
+      },
+      "svgSubs": {
+        "fn": "Full CRA + Annex III", "tam": "USD 168k (UNVIABLE)", "comp": "MSFT native Art 14",
+        "price": "GM 44% (BREACH)", "prod": "KILLED AT GATE"
+      },
+      "nodeUpdates": {
+        "fn": "CRA full CE marking (11 Dec 2027) plus mandatory third-party conformity audits push compliance overhead past viable margin floor.",
+        "comp": "Microsoft ships native Article 14 human-challenge scoring bundled in M365 E5 Purview, lifting locked-in share from 40% to 80%.",
+        "tam": "Contestable UK/EU SAM collapses from 68 to 14 parent groups (now below 28 capacity); 3-Year SOM drops to USD 168k, failing the USD 300k envelope hurdle.",
+        "price": "Price compression plus 56% compliance COGS push Gross Margin to 44%, breaching the 65% commercial margin floor.",
+        "prod": "Quarterly Gate executes pre-agreed kill rule on B2, B4, and B5. Development halted cleanly; remaining capital returned to the firm."
+      },
+      "assumptionUpdates": {
+        "A3": { "status": "FALSIFIED", "note": "Microsoft native Article 14 module closed the verified white space." }
+      },
+      "betUpdates": {
+        "B2": { "status": "STOPPED", "allocated": 0, "note": "Kill criterion fired: Microsoft shipped native Art 14 human-challenge scoring." },
+        "B4": { "status": "STOPPED", "allocated": 0, "note": "Stopped at gate: 14 contestable groups cannot support SI channel investment." },
+        "B5": { "status": "STOPPED", "allocated": 0, "note": "Stopped at gate: Gross Margin 44% breaches commercial floor; full USD 300k returned." }
+      }
+    }
+  ],
+  "baseAssumptions": [
+    { "id": "A1", "text": "Independent 2LoD AI Risk (CRO) is the sole starting buyer", "nodes": "ICP, Live", "owner": "Commercial Lead", "status": "ASSUMED", "check": "Q4 2026", "note": "Initial v0.1 hypothesis before HSBC posting." },
+    { "id": "A2", "text": "EU AI Act Article 4 mandates individual employee AI literacy scores", "nodes": "FN, ICP, Pricing", "owner": "Regulatory Lead", "status": "ASSUMED", "check": "Q3 2026", "note": "Pre-Omnibus statutory reading." },
+    { "id": "A3", "text": "Workflow-level human challenge and override quality is unaddressed white space", "nodes": "Product, Comp", "owner": "Product Lead", "status": "ASSUMED", "check": "Q4 2026", "note": "Tested against Microsoft Ignite 2026 and Larridin." },
+    { "id": "A4", "text": "Pure governance-platform OEM (Credo, Holistic, OneTrust, IBM) reaches Tier-1 banks at 40% lock-in", "nodes": "TAM, Comp, Live", "owner": "Channel Lead", "status": "ASSUMED", "check": "Q4 2026", "note": "Tested against 8 UK/EU Tier-1 bank disclosures." },
+    { "id": "A5", "text": "Per assured regulated workflow scales better than per-seat pricing under AI automation", "nodes": "Pricing, TAM", "owner": "Monetisation Lead", "status": "ASSUMED", "check": "Q2 2027", "note": "Core monetisation thesis (USD 75k / USD 150k)." },
+    { "id": "A6", "text": "Contractual boundary keeps Being Human outside Annex III 4(b) HR scoring", "nodes": "ICP, Product, Live", "owner": "Governance Lead", "status": "ASSUMED", "check": "Q2 2027", "note": "Requires technical group floor (5 to 8+)." },
+    { "id": "A7", "text": "A sub-USD 30k pilot bypasses bank procurement and risk onboarding", "nodes": "Pricing, Live", "owner": "Commercial Ops", "status": "ASSUMED", "check": "Q4 2026", "note": "Tested against Deutsche Bank and Barclays supplier rules." },
+    { "id": "A8", "text": "UK/EU banks accept capped hybrid capacity with explicit written top-ups", "nodes": "Pricing", "owner": "Monetisation Lead", "status": "ASSUMED", "check": "Q1 2027", "note": "Anchored on Bain Aug 2026 and HFS/Capgemini Sep 2026." }
+  ],
+  "baseBets": [
+    { "id": "B1", "name": "Article 4 Individual Literacy Campaign", "tranche": "Q1", "allocated": 60000, "status": "ACTIVE", "kill": "Kill if EU Digital Omnibus removes individual literacy mandate.", "note": "Initial Plan & Act bet." },
+    { "id": "B2", "name": "Being Human Workflow Assurance Pivot", "tranche": "Q1-Q2", "allocated": 50000, "status": "ACTIVE", "kill": "Kill if Microsoft ships native Art 14 human-challenge scoring.", "note": "Re-architect v1.0 halo/traceability defects into workflow control logs." },
+    { "id": "B3", "name": "Pure Governance-Platform OEM Build", "tranche": "Q1-Q2", "allocated": 90000, "status": "ACTIVE", "kill": "Kill if fewer than 2 of 8 target UK/EU banks disclose packaged platforms.", "note": "Initial D12 OEM assumption." },
+    { "id": "B4", "name": "Priority 1 SI Delivery Connector Pack", "tranche": "Q2", "allocated": 30000, "status": "WATCH", "kill": "Kill if SI partners demand >25% margin without selling/support duties.", "note": "Version 1, Datatrust Associates, CGI, CBTW delivery route." },
+    { "id": "B5", "name": "Capped Hybrid Metering & DPIA Kit", "tranche": "Q2", "allocated": 70000, "status": "ACTIVE", "kill": "Kill if first 5 banks demand flat enterprise-wide site licence only.", "note": "Workflow counter, 125% ceiling alerts, DORA subcontracting schedule." }
+  ],
+  "legislation": [
+    { "id": "FN-01", "jurisdiction": "EU", "instrument": "Regulation (EU) 2026/1744 (Digital Omnibus on AI)", "date": "27 Jul 2026 (in force)", "milestone": "2 Dec 2027 (Annex III)", "effect": "constraint", "horizon": "6-18m", "note": "Defers Annex III high-risk duties to 2 Dec 2027; revised Art 4 disclaims guaranteeing any individual literacy level." },
+    { "id": "FN-02", "jurisdiction": "EU", "instrument": "EU AI Act Art 14, Art 26 & Annex III 4(b)", "date": "27 Jul 2026 (consolidated)", "milestone": "2 Dec 2027 (application)", "effect": "direct", "horizon": "6-18m", "note": "Art 14 covers automation bias and override; Art 26 mandates 6-month logs; Annex III 4(b) makes HR evaluation high-risk." },
+    { "id": "FN-03", "jurisdiction": "EU", "instrument": "Cyber Resilience Act (Reg (EU) 2024/2847)", "date": "11 Sep 2026 (Art 14 live)", "milestone": "11 Dec 2027 (full CE)", "effect": "direct", "horizon": "0-6m", "note": "24h/72h ENISA vulnerability reporting live since 11 Sep 2026; full security-by-design and CE marking from 11 Dec 2027." },
+    { "id": "FN-04", "jurisdiction": "EU", "instrument": "Product Liability Directive (Dir (EU) 2024/2853)", "date": "9 Dec 2026 (transposition)", "milestone": "9 Dec 2026", "effect": "direct", "horizon": "0-6m", "note": "Explicitly classifies software and AI systems as products under strict liability for defects or missing security patches." },
+    { "id": "FN-05", "jurisdiction": "EU", "instrument": "DORA Subcontracting (Delegated Reg (EU) 2025/532)", "date": "2025 (in force)", "milestone": "In force", "effect": "passed down via customers", "horizon": "In force", "note": "Financial entity retains full regulatory accountability even when buying via an SI or platform OEM." },
+    { "id": "FN-06", "jurisdiction": "UK", "instrument": "FCA Good Practice: AI in Financial Services", "date": "19 Oct 2026 (upd 1 Dec 2026)", "milestone": "Active guidance", "effect": "demand driver", "horizon": "0-6m", "note": "Highlights automation bias, effective challenge, and records of prompts, outputs, model versions, and escalations." },
+    { "id": "FN-07", "jurisdiction": "UK", "instrument": "PRA Effective Practices: Cyber Risk & AI Resilience", "date": "19 Nov 2026", "milestone": "Non-formal paper", "effect": "demand driver", "horizon": "0-6m", "note": "Discusses assessing whether human reviewers exercise informed judgement; explicitly not a formal regulatory expectation." },
+    { "id": "FN-08", "jurisdiction": "National", "instrument": "Works Councils (DE BetrVG / FR Nanterre RG 24/01457)", "date": "14 Feb 2025 / 5 Feb 2026", "milestone": "Active enforcement", "effect": "constraint", "horizon": "In force", "note": "French court suspended unconsulted AI rollout; German council blocked individual performance rankings during Microsoft rollout." }
+  ],
+  "cadences": [
+    { "speed": "PER EVENT", "layer": "Usage alerts, spend ceilings, HR export blocks", "owner": "Commercial Ops / RevOps", "boundary": "No change to signed contracts; enforces hard doctrine disqualifiers automatically." },
+    { "speed": "WEEKLY", "layer": "New-business offers, paid pilot scoping, pricing corridors", "owner": "Pricing Council & Monetisation Lead", "boundary": "Inside approved margin floors (USD 75k / USD 150k tiers) and 125% spending cap." },
+    { "speed": "QUARTERLY GATE", "layer": "Tranche funding, SI vs. OEM channel bets, product pivot", "owner": "CFO & Leadership (Asks + Stop List)", "boundary": "Held strictly inside USD 300k annual envelope; cuts decision wait from 6.0 to 1.5 months." },
+    { "speed": "ANNUAL", "layer": "Doctrine, 3-year direction, annual budget envelope, quotas", "owner": "Leadership Team & Board", "boundary": "Changed mid-year only through an explicit pre-agreed escalation rule." },
+    { "speed": "EVENT-TRIGGERED", "layer": "Regulatory shock (Digital Omnibus), rival price or feature move", "owner": "Named Trigger Owner", "boundary": "Policy shift and bounded exception, not a standing new headcount commitment." }
+  ]
+}
+</script>
+
+<script>
+(function() {
+  const data = JSON.parse(document.getElementById('sr-data').textContent);
+
+  let mode = 'SR'; // 'SR' or 'PA'
+  let stepIndex = 0;
+  let selectedNode = 'icp';
+  let legJurisdiction = 'ALL';
+  let legEffect = 'ALL';
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  function getEffectiveTheme() {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr) return attr;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  function updateThemeLabel() {
+    themeBtn.textContent = getEffectiveTheme() === 'dark' ? 'Light Mode' : 'Dark Mode';
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    updateThemeLabel();
+  });
+  updateThemeLabel();
+
+  // Spine tabs (Section 03)
+  document.querySelectorAll('[data-spine]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-spine');
+      document.querySelectorAll('[data-spine]').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('[id^="spine-"]').forEach(p => p.classList.toggle('active', p.id === 'spine-' + target));
+    });
+  });
+
+  // Instrument tabs (Section 04)
+  document.querySelectorAll('[data-inst]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-inst');
+      document.querySelectorAll('[data-inst]').forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('[id^="inst-"]').forEach(p => p.classList.toggle('active', p.id === 'inst-' + target));
+    });
+  });
+
+  // Mode toggle
+  const btnSR = document.getElementById('modeSR');
+  const btnPA = document.getElementById('modePA');
+  btnSR.addEventListener('click', () => { mode = 'SR'; render(); });
+  btnPA.addEventListener('click', () => { mode = 'PA'; render(); });
+
+  // Step prev/next
+  document.getElementById('prevStep').addEventListener('click', () => {
+    if (stepIndex > 0) { stepIndex--; render(); }
+  });
+  document.getElementById('nextStep').addEventListener('click', () => {
+    if (stepIndex < data.signals.length - 1) { stepIndex++; render(); }
+  });
+
+  // SVG node click/keyboard
+  document.querySelectorAll('.flow-node').forEach(node => {
+    const select = () => {
+      selectedNode = node.getAttribute('data-node');
+      renderFlow();
+    };
+    node.addEventListener('click', select);
+    node.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+    });
+  });
+
+  function computeState(idx) {
+    const effectiveIdx = mode === 'PA' ? 0 : idx;
+    const nodeStates = {};
+    const svgSubs = {};
+    Object.keys(data.nodes).forEach(k => { nodeStates[k] = data.nodes[k].baseState; });
+
+    const assumptions = data.baseAssumptions.map(a => ({ ...a }));
+    const bets = data.baseBets.map(b => ({ ...b }));
+
+    for (let i = 0; i <= effectiveIdx; i++) {
+      const sig = data.signals[i];
+      Object.entries(sig.nodeUpdates || {}).forEach(([k, v]) => { nodeStates[k] = v; });
+      Object.entries(sig.svgSubs || {}).forEach(([k, v]) => { svgSubs[k] = v; });
+      Object.entries(sig.assumptionUpdates || {}).forEach(([id, u]) => {
+        const row = assumptions.find(a => a.id === id);
+        if (row) { row.status = u.status; row.note = u.note; row.updatedAt = sig.code; }
+      });
+      Object.entries(sig.betUpdates || {}).forEach(([id, u]) => {
+        const row = bets.find(b => b.id === id);
+        if (row) { Object.assign(row, u); row.updatedAt = sig.code; }
+      });
+    }
+    return { nodeStates, svgSubs, assumptions, bets };
+  }
+
+  function renderTimeline() {
+    const strip = document.getElementById('timelineStrip');
+    strip.innerHTML = data.signals.map((s, i) => `
+      <button type="button" class="step-btn ${s.economics && s.economics.isKill ? 'step-kill' : ''}" data-step="${i}" aria-current="${i === stepIndex ? 'step' : 'false'}">
+        <span class="step-code">${s.code}</span>
+        <span class="step-date">${s.date}</span>
+        <span class="step-short">${s.short}</span>
+      </button>
+    `).join('');
+    strip.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stepIndex = Number(btn.getAttribute('data-step'));
+        render();
+      });
+    });
+    document.getElementById('stepCounter').textContent = `Step ${stepIndex + 1} / ${data.signals.length}`;
+    document.getElementById('prevStep').disabled = stepIndex === 0;
+    document.getElementById('nextStep').disabled = stepIndex === data.signals.length - 1;
+  }
+
+  function renderEconomics() {
+    const isPA = mode === 'PA' && stepIndex > 0;
+    const activeSig = data.signals[isPA ? 0 : stepIndex];
+    const ec = activeSig.economics;
+    const realEc = data.signals[stepIndex].economics;
+
+    const staleTag = isPA ? '<span class="econ-delta">Stale T0</span>' : '';
+    const paGapNote = isPA
+      ? `Plan still assumes ${ec.som}k SOM / ${ec.gm}% GM; actual reality at ${data.signals[stepIndex].code} is ${realEc.som}k SOM / ${realEc.gm}% GM (${realEc.posture}).`
+      : ec.postureNote;
+
+    document.getElementById('econStrip').innerHTML = `
+      <div class="stat-cell">
+        <div class="label">Contestable UK/EU SAM</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${ec.samGroups}<span>ops</span>${isPA ? staleTag : `<span class="econ-delta">${ec.samDelta}</span>`}</div>
+        <div class="stat-caption">${ec.samNote}</div>
+      </div>
+      <div class="stat-cell">
+        <div class="label">3-Year Base SOM (Exit ARR)</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${ec.som}<span>k USD</span>${isPA ? staleTag : `<span class="econ-delta">${ec.somDelta}</span>`}</div>
+        <div class="stat-caption">${ec.somNote}</div>
+      </div>
+      <div class="stat-cell">
+        <div class="label">Gross Margin &amp; Compliance COGS</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${ec.gm}<span>%</span>${isPA ? staleTag : `<span class="econ-delta">${ec.gmDelta}</span>`}</div>
+        <div class="stat-caption">${ec.gmNote}</div>
+      </div>
+      <div class="stat-cell ${!isPA && ec.isKill ? 'econ-cell-kill' : ''}">
+        <div class="label-amber">Commercial Posture</div>
+        <div class="stat-num" style="margin-top:0.35rem; font-size:2rem;">${isPA ? 'BLIND / LOCKED' : ec.posture}</div>
+        <div class="stat-caption">${paGapNote}</div>
+      </div>
+    `;
+  }
+
+  function renderVerdict() {
+    const sig = data.signals[stepIndex];
+    const panel = document.getElementById('verdictPanel');
+    const isPA = mode === 'PA' && stepIndex > 0;
+    const verdictBadge = isPA ? 'DEFERRED (ANNUAL)' : sig.verdict;
+    const cadenceBadge = isPA ? 'ANNUAL ONLY' : sig.cadence;
+    const actionText = isPA
+      ? 'No in-year action taken. Under Plan and Act, this signal is queued for the next October planning cycle while budget stays locked to T0 assumptions.'
+      : sig.action;
+
+    panel.innerHTML = `
+      <div class="verdict-top">
+        <div class="label">${sig.code} / ${sig.date} / ${sig.source}</div>
+        <div class="verdict-badges">
+          <span class="tag ${isPA ? '' : 'tag-amber'}">Verdict: ${verdictBadge}</span>
+          <span class="tag tag-ink">Layer: ${cadenceBadge}</span>
+        </div>
+      </div>
+      <div class="verdict-title">${sig.title}</div>
+      <div class="verdict-grid">
+        <div class="verdict-col">
+          <div class="label">Doctrine Filter</div>
+          <p>${sig.doctrine}</p>
+        </div>
+        <div class="verdict-col">
+          <div class="label">${isPA ? 'Plan & Act Outcome' : 'Sense & Respond Action'}</div>
+          <p>${actionText}</p>
+        </div>
+        <div class="verdict-col">
+          <div class="label">Impacted Spine Layers</div>
+          <p>${sig.impactedNodes.length ? sig.impactedNodes.map(n => data.nodes[n].name).join(', ') : 'None (Initial Baseline)'}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderFlow() {
+    const sig = data.signals[stepIndex];
+    const { nodeStates, svgSubs, assumptions } = computeState(stepIndex);
+    const impacted = mode === 'PA' ? [] : sig.impactedNodes;
+    const impactedEdges = mode === 'PA' ? [] : sig.impactedEdges;
+
+    Object.entries(svgSubs).forEach(([id, text]) => {
+      const subEl = document.getElementById('sub-' + id);
+      if (subEl) subEl.textContent = text;
+    });
+
+    document.querySelectorAll('.flow-node').forEach(el => {
+      const id = el.getAttribute('data-node');
+      el.classList.toggle('impacted', impacted.includes(id));
+      el.classList.toggle('selected', id === selectedNode);
+    });
+
+    document.querySelectorAll('.flow-edge').forEach(edge => {
+      const isHit = impactedEdges.includes(edge.id);
+      edge.classList.toggle('impacted', isHit);
+      edge.setAttribute('marker-end', isHit ? 'url(#arrowAmber)' : 'url(#arrow)');
+      if (edge.hasAttribute('marker-start')) {
+        edge.setAttribute('marker-start', isHit ? 'url(#arrowAmber)' : 'url(#arrow)');
+      }
+    });
+
+    document.getElementById('flowImpactLabel').textContent = impacted.length
+      ? 'Impacted: ' + impacted.map(n => data.nodes[n].name).join(' / ')
+      : (mode === 'PA' && stepIndex > 0 ? 'Plan & Act: Updates Frozen Until Annual Review' : 'Impacted Nodes: Baseline');
+
+    const meta = data.nodes[selectedNode];
+    const linked = assumptions.filter(a => meta.parentAssumptions.includes(a.id));
+    document.getElementById('nodeInspector').innerHTML = `
+      <div>
+        <div class="label-amber">Selected Layer</div>
+        <h3 style="margin-top:0.25rem;">${meta.name}</h3>
+        <div class="label" style="margin-top:0.25rem;">Owner: ${meta.owner}</div>
+      </div>
+      <div>
+        <div class="label">Current State (${mode === 'PA' ? 'Frozen at T0' : sig.code})</div>
+        <p style="margin-top:0.3rem;">${nodeStates[selectedNode]}</p>
+      </div>
+      <div>
+        <div class="label">Parent Assumptions</div>
+        <div style="margin-top:0.4rem; display:flex; flex-wrap:wrap; gap:0.4rem;">
+          ${linked.map(a => `<span class="tag ${a.status === 'FALSIFIED' || a.status === 'PROVEN' ? 'tag-amber' : ''}">${a.id}: ${a.status}</span>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderScorecard() {
+    const sig = data.signals[stepIndex];
+    const sc = mode === 'PA'
+      ? { m1: '180d', m2: 12, m3: 0, m4: 0 }
+      : sig.scorecard;
+
+    document.getElementById('scorecardBar').innerHTML = `
+      <div class="stat-cell">
+        <div class="label-amber">M1 / Velocity</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${sc.m1}</div>
+        <div class="stat-caption">Signal-to-decision time from external arrival to logged verdict</div>
+      </div>
+      <div class="stat-cell">
+        <div class="label-amber">M2 / Evidence</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${sc.m2}<span>%</span></div>
+        <div class="stat-caption">Share of plan value resting on tested assumptions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="label-amber">M3 / Discipline</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${sc.m3}<span>%</span></div>
+        <div class="stat-caption">Bet kill rate (0% means bets were not real experiments)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="label-amber">M4 / Learning</div>
+        <div class="stat-num" style="margin-top:0.35rem;">${sc.m4}<span>beliefs</span></div>
+        <div class="stat-caption">Belief-level error traces back to parent assumptions</div>
+      </div>
+    `;
+  }
+
+  function renderInstruments() {
+    const sig = data.signals[stepIndex];
+    const { assumptions, bets } = computeState(stepIndex);
+
+    // 1. Assumption Register
+    document.getElementById('inst-assumptions').innerHTML = `
+      <p style="margin-bottom:0.5rem;">Every plan number rests on a named parent assumption with an owner and evidence status. Rows highlighted in amber changed at the active step.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Parent Assumption</th><th>Depends On It</th><th>Owner</th><th>Status</th><th>Evidence Note</th></tr>
+          </thead>
+          <tbody>
+            ${assumptions.map(a => `
+              <tr class="${mode === 'SR' && a.updatedAt === sig.code ? 'row-highlight' : ''}">
+                <td>${a.id}</td>
+                <td>${a.text}</td>
+                <td>${a.nodes}</td>
+                <td>${a.owner}</td>
+                <td><span class="tag ${a.status === 'FALSIFIED' || a.status === 'PROVEN' ? 'tag-amber' : (a.status === 'TESTED' ? 'tag-ink' : '')}">${a.status}</span></td>
+                <td>${a.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // 2. Forward Notice Legislation Register
+    const filteredLeg = data.legislation.filter(item => {
+      const matchJ = legJurisdiction === 'ALL' || item.jurisdiction === legJurisdiction;
+      const matchE = legEffect === 'ALL' || item.effect === legEffect;
+      return matchJ && matchE;
+    });
+
+    document.getElementById('inst-legislation').innerHTML = `
+      <div class="filter-row">
+        <div class="filter-group">
+          <label for="fJur" class="label">Jurisdiction</label>
+          <select id="fJur" class="filter-select">
+            <option value="ALL" ${legJurisdiction==='ALL'?'selected':''}>All</option>
+            <option value="EU" ${legJurisdiction==='EU'?'selected':''}>EU</option>
+            <option value="UK" ${legJurisdiction==='UK'?'selected':''}>UK</option>
+            <option value="National" ${legJurisdiction==='National'?'selected':''}>National (DE/FR)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="fEff" class="label">Vendor Effect</label>
+          <select id="fEff" class="filter-select">
+            <option value="ALL" ${legEffect==='ALL'?'selected':''}>All</option>
+            <option value="direct" ${legEffect==='direct'?'selected':''}>Direct</option>
+            <option value="passed down via customers" ${legEffect==='passed down via customers'?'selected':''}>Passed down via customers</option>
+            <option value="demand driver" ${legEffect==='demand driver'?'selected':''}>Demand driver</option>
+            <option value="constraint" ${legEffect==='constraint'?'selected':''}>Constraint</option>
+          </select>
+        </div>
+        <span class="label" style="margin-left:auto;">${filteredLeg.length} of ${data.legislation.length} primary instruments</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Jurisdiction</th><th>Instrument</th><th>Next Milestone</th><th>Vendor Effect</th><th>Commercial Implication</th></tr>
+          </thead>
+          <tbody>
+            ${filteredLeg.map(l => `
+              <tr>
+                <td>${l.id}</td>
+                <td>${l.jurisdiction}</td>
+                <td>${l.instrument}<br><span class="label">${l.date}</span></td>
+                <td>${l.milestone}</td>
+                <td><span class="tag ${l.effect === 'direct' || l.effect === 'constraint' ? 'tag-amber' : ''}">${l.effect}</span></td>
+                <td>${l.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    document.getElementById('fJur').addEventListener('change', e => { legJurisdiction = e.target.value; renderInstruments(); });
+    document.getElementById('fEff').addEventListener('change', e => { legEffect = e.target.value; renderInstruments(); });
+
+    // 3. Quarterly Gate: Asks & Stop List
+    const totalAllocated = bets.reduce((sum, b) => sum + b.allocated, 0);
+    const stoppedCount = bets.filter(b => b.status === 'STOPPED').length;
+    const envelope = 300000;
+    const unallocated = envelope - totalAllocated;
+
+    document.getElementById('inst-gate').innerHTML = `
+      <div class="envelope-bar">
+        <div class="stat-cell">
+          <div class="stat-num">300<span>k USD</span></div>
+          <div class="stat-caption">Fixed annual investment envelope (held firm)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">${Math.round(totalAllocated / 1000)}<span>k USD</span></div>
+          <div class="stat-caption">Allocated across active bets (${Math.round(unallocated / 1000)}k USD reserve)</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">${stoppedCount}<span> stopped</span></div>
+          <div class="stat-caption">Explicit Stop List returns funds to winning Asks</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Bet</th><th>Name</th><th>Status</th><th>Tranche (USD)</th><th>Pre-Agreed Kill Criterion</th><th>Gate Note</th></tr>
+          </thead>
+          <tbody>
+            ${bets.map(b => `
+              <tr class="${mode === 'SR' && b.updatedAt === sig.code ? 'row-highlight' : ''}">
+                <td>${b.id}</td>
+                <td>${b.name}</td>
+                <td><span class="tag ${b.status === 'SCALED' ? 'tag-amber' : (b.status === 'STOPPED' ? 'tag-ink' : '')}">${b.status}</span></td>
+                <td>USD ${b.allocated.toLocaleString()}</td>
+                <td>${b.kill}</td>
+                <td>${b.note}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // 4. Decision-Speed Map
+    const activeCadence = mode === 'PA' ? 'ANNUAL' : sig.cadence;
+    document.getElementById('inst-cadence').innerHTML = `
+      <p style="margin-bottom:0.5rem;">Five planning layers matched to how fast each lever shifts. The highlighted row owns authority to act on the active signal.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Cadence</th><th>What Moves</th><th>Who Accepts &amp; Acts</th><th>Guardrail &amp; Boundary</th></tr>
+          </thead>
+          <tbody>
+            ${data.cadences.map(c => `
+              <tr class="${c.speed === activeCadence ? 'row-highlight' : ''}">
+                <td>${c.speed} ${c.speed === activeCadence ? '<span class="tag tag-amber" style="margin-left:0.35rem;">Active</span>' : ''}</td>
+                <td>${c.layer}</td>
+                <td>${c.owner}</td>
+                <td>${c.boundary}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    // 5. Decision Log
+    const logEntries = data.signals.slice(0, stepIndex + 1).reverse();
+    document.getElementById('inst-log').innerHTML = `
+      <p style="margin-bottom:0.5rem;">Every cycle produces a logged verdict, including Reject and Hold. Forward, always.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Step</th><th>Date</th><th>Verdict</th><th>Layer</th><th>Recorded Decision</th></tr>
+          </thead>
+          <tbody>
+            ${logEntries.map(e => `
+              <tr class="${e.code === sig.code ? 'row-highlight' : ''}">
+                <td>${e.code}</td>
+                <td>${e.date}</td>
+                <td><span class="tag ${mode === 'PA' && e.code !== 'T0' ? '' : 'tag-amber'}">${mode === 'PA' && e.code !== 'T0' ? 'DEFERRED' : e.verdict}</span></td>
+                <td>${mode === 'PA' && e.code !== 'T0' ? 'ANNUAL' : e.cadence}</td>
+                <td>${mode === 'PA' && e.code !== 'T0' ? 'Deferred to next annual budget cycle.' : e.action}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function render() {
+    btnSR.setAttribute('aria-pressed', mode === 'SR' ? 'true' : 'false');
+    btnPA.setAttribute('aria-pressed', mode === 'PA' ? 'true' : 'false');
+    document.getElementById('planFreezeBanner').classList.toggle('visible', mode === 'PA');
+
+    renderTimeline();
+    renderVerdict();
+    renderEconomics();
+    renderFlow();
+    renderScorecard();
+    renderInstruments();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
